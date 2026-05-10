@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Eleanor & James</title>
+    <meta name="description" content="You are cordially invited to the wedding of Eleanor & James.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader-content">
+            <h2 class="loader-initials">E & J</h2>
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <!-- Floating UI Controls -->
+    <div class="floating-controls">
+        <button id="music-toggle" class="control-btn" aria-label="Toggle Music">
+            <i class="fas fa-compact-disc record-icon"></i>
+        </button>
+        <button id="theme-toggle" class="control-btn" aria-label="Toggle Theme">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+    
+    <!-- Audio Element (Hidden) -->
+    <!-- Using a gentle, royalty-free acoustic track placeholder -->
+    <audio id="bg-music" loop>
+        <source src="https://cdn.pixabay.com/audio/2022/10/25/audio_220967fc00.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Cover Screen (Invitation Envelope equivalent) -->
+    <div id="cover-screen" class="cover-screen">
+        <div class="cover-bg" style="background-image: url('assets/images/hero_bg_1778399970460.png');"></div>
+        <div class="cover-overlay"></div>
+        <div class="cover-content">
+            <div class="guest-greeting fade-in-up">
+                <p>Dear</p>
+                <h3 id="guest-name">Valued Guest</h3>
+            </div>
+            <div class="cover-main fade-in-up" style="transition-delay: 0.2s;">
+                <p class="invite-pre">You are cordially invited to the wedding of</p>
+                <h1 class="cover-names">Eleanor <br>&<br> James</h1>
+                <button id="open-btn" class="btn-primary mt-4">Open Invitation</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content (Revealed after opening) -->
+    <main id="main-content" class="hidden">
+        
+        <!-- 1. Hero Section -->
+        <section id="hero" class="hero">
+            <div class="hero-bg" style="background-image: url('assets/images/hero_bg_1778399970460.png');"></div>
+            <div class="hero-overlay-gradient"></div>
+            <div class="hero-content">
+                <div class="hero-text scroll-reveal">
+                    <p class="the-wedding-of">The Wedding Of</p>
+                    <h1 class="hero-names">Eleanor & James</h1>
+                    <p class="hero-date">October 24th, 2026</p>
+                    
+                    <div class="countdown-wrapper glass-panel mt-4">
+                        <div class="countdown" id="countdown">
+                            <div class="time-box"><span id="days">00</span><p>Days</p></div>
+                            <div class="time-box"><span id="hours">00</span><p>Hours</p></div>
+                            <div class="time-box"><span id="mins">00</span><p>Mins</p></div>
+                            <div class="time-box"><span id="secs">00</span><p>Secs</p></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="scroll-indicator">
+                    <span>Scroll to explore</span>
+                    <i class="fas fa-chevron-down bounce"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Opening Message -->
+        <section id="opening" class="opening section-padding bg-primary">
+            <div class="container text-center scroll-reveal">
+                <i class="fas fa-quote-left quote-icon"></i>
+                <h2 class="section-title">A New Chapter</h2>
+                <p class="lead-text italic">
+                    "I have found the one whom my soul loves."
+                </p>
+                <p class="body-text max-w-md mx-auto mt-2">
+                    It is with great joy that we invite you to share in the beginning of our new life together. Your presence, love, and support will make our celebration complete as we exchange our vows and commit our lives to one another.
+                </p>
+            </div>
+        </section>
+
+        <!-- 3. Bride & Groom -->
+        <section id="couple" class="couple section-padding bg-secondary">
+            <div class="container">
+                <div class="couple-grid">
+                    <!-- Bride -->
+                    <div class="person text-center scroll-reveal">
+                        <div class="img-wrapper glass-border">
+                            <img src="assets/images/bride_profile_1778399985224.png" alt="Eleanor" class="person-img">
+                        </div>
+                        <h3 class="person-name mt-3">Eleanor Vance</h3>
+                        <p class="parents text-sm">Daughter of<br>Mr. Robert & Mrs. Sarah Vance</p>
+                        <p class="person-desc mt-2">A lover of art, nature, and James. She brings warmth and boundless creativity into every space she enters.</p>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i> @eleanor.v</a>
+                    </div>
+                    
+                    <div class="and-separator scroll-reveal">
+                        <span class="ampersand">&</span>
+                    </div>
+                    
+                    <!-- Groom -->
+                    <div class="person text-center scroll-reveal" style="transition-delay: 0.2s;">
+                        <div class="img-wrapper glass-border">
+                            <img src="assets/images/groom_profile_1778400002071.png" alt="James" class="person-img">
+                        </div>
+                        <h3 class="person-name mt-3">James Sterling</h3>
+                        <p class="parents text-sm">Son of<br>Mr. Arthur & Mrs. Diana Sterling</p>
+                        <p class="person-desc mt-2">An architect by trade, but his greatest design is the beautiful life he is building together with Eleanor.</p>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i> @james.st</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Love Story Timeline -->
+        <section id="story" class="story section-padding bg-primary">
+            <div class="container">
+                <div class="text-center mb-4 scroll-reveal">
+                    <h2 class="section-title">Our Journey</h2>
+                    <p class="subtitle">How it all began</p>
+                </div>
+                
+                <div class="timeline">
+                    <div class="timeline-item scroll-reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content glass-panel">
+                            <span class="timeline-date">May 14, 2020</span>
+                            <h4 class="timeline-title">The First Meeting</h4>
+                            <p>We met at a mutual friend's art exhibition. A simple conversation about a painting turned into hours of talking until the gallery closed.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item scroll-reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content glass-panel">
+                            <span class="timeline-date">December 20, 2022</span>
+                            <h4 class="timeline-title">Officially Together</h4>
+                            <p>After months of coffee dates and long walks, James finally asked Eleanor to be his girlfriend under the winter lights of the city square.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item scroll-reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content glass-panel">
+                            <span class="timeline-date">August 10, 2025</span>
+                            <h4 class="timeline-title">The Proposal</h4>
+                            <p>On a quiet beach at sunset, James got down on one knee. Through tears of joy, Eleanor said the easiest 'Yes' of her life.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Event Details -->
+        <section id="events" class="events section-padding bg-secondary">
+            <div class="container">
+                <div class="text-center mb-4 scroll-reveal">
+                    <h2 class="section-title">Wedding Events</h2>
+                    <p class="subtitle">Join us for our special moments</p>
+                </div>
+                
+                <div class="events-grid">
+                    <div class="event-card glass-panel scroll-reveal">
+                        <div class="event-icon"><i class="fas fa-ring"></i></div>
+                        <h3 class="event-name">Holy Matrimony</h3>
+                        <div class="event-info">
+                            <p><i class="far fa-calendar"></i> Saturday, Oct 24, 2026</p>
+                            <p><i class="far fa-clock"></i> 09:00 AM - 11:00 AM</p>
+                            <p><i class="fas fa-map-marker-alt"></i> Grace Cathedral</p>
+                        </div>
+                        <a href="#maps" class="btn-outline mt-3">View Location</a>
+                    </div>
+                    
+                    <div class="event-card glass-panel scroll-reveal" style="transition-delay: 0.2s;">
+                        <div class="event-icon"><i class="fas fa-glass-cheers"></i></div>
+                        <h3 class="event-name">Wedding Reception</h3>
+                        <div class="event-info">
+                            <p><i class="far fa-calendar"></i> Saturday, Oct 24, 2026</p>
+                            <p><i class="far fa-clock"></i> 06:00 PM - 10:00 PM</p>
+                            <p><i class="fas fa-map-marker-alt"></i> The Grand Hall</p>
+                        </div>
+                        <a href="#maps" class="btn-outline mt-3">View Location</a>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4 scroll-reveal">
+                    <button class="btn-primary" id="add-to-calendar">
+                        <i class="far fa-calendar-plus"></i> Add to Calendar
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Venue & Maps -->
+        <section id="maps" class="maps section-padding bg-primary">
+            <div class="container">
+                <div class="text-center mb-4 scroll-reveal">
+                    <h2 class="section-title">Location</h2>
+                    <p class="subtitle">Directions to our venues</p>
+                </div>
+                
+                <div class="map-container glass-panel scroll-reveal">
+                    <!-- Embedded Google Map using a generic beautiful location for aesthetic -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1m2!1s0x808580b06ab376e1%3A0x1d149021873e970a!2sGrace%20Cathedral!5e0!3m2!1sen!2sus!4v1715328900000!5m2!1sen!2sus" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    
+                    <div class="map-info p-3 text-center">
+                        <h4 class="mt-2 mb-1">Grace Cathedral & The Grand Hall</h4>
+                        <p class="text-sm mb-2">1100 California St, San Francisco, CA 94108</p>
+                        <p class="text-xs italic mb-3">Valet parking is available at the main entrance.</p>
+                        <a href="https://maps.google.com" target="_blank" class="btn-primary btn-sm">Get Directions</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Photo Gallery -->
+        <section id="gallery" class="gallery section-padding bg-secondary">
+            <div class="container">
+                <div class="text-center mb-4 scroll-reveal">
+                    <h2 class="section-title">Our Moments</h2>
+                    <p class="subtitle">Glimpses of our love</p>
+                </div>
+                
+                <div class="masonry-grid">
+                    <div class="masonry-item scroll-reveal">
+                        <img src="assets/images/gallery_1_1778400033132.png" alt="Gallery 1">
+                        <div class="gallery-overlay"><i class="fas fa-heart"></i></div>
+                    </div>
+                    <div class="masonry-item scroll-reveal" style="transition-delay: 0.1s;">
+                        <img src="assets/images/gallery_2_1778400052313.png" alt="Gallery 2">
+                        <div class="gallery-overlay"><i class="fas fa-heart"></i></div>
+                    </div>
+                    <div class="masonry-item scroll-reveal" style="transition-delay: 0.2s;">
+                        <img src="assets/images/gallery_3_1778400069211.png" alt="Gallery 3">
+                        <div class="gallery-overlay"><i class="fas fa-heart"></i></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. RSVP Form -->
+        <section id="rsvp" class="rsvp section-padding bg-primary">
+            <div class="container">
+                <div class="rsvp-wrapper glass-panel p-4 scroll-reveal">
+                    <div class="text-center mb-3">
+                        <h2 class="section-title">RSVP</h2>
+                        <p class="subtitle">Kindly respond by September 1st, 2026</p>
+                    </div>
+                    
+                    <form id="rsvp-form" class="rsvp-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="attendance">Will you attend?</label>
+                            <select id="attendance" name="attendance" required>
+                                <option value="" disabled selected>Select an option</option>
+                                <option value="yes">Joyfully Accept</option>
+                                <option value="no">Regretfully Decline</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group" id="guests-group">
+                            <label for="guests">Number of Guests</label>
+                            <select id="guests" name="guests">
+                                <option value="1">1 Person</option>
+                                <option value="2">2 Persons</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="dietary">Dietary Restrictions (Optional)</label>
+                            <input type="text" id="dietary" name="dietary" placeholder="E.g., Vegetarian, Peanut Allergy">
+                        </div>
+                        
+                        <button type="submit" class="btn-primary w-100 mt-2">Send Confirmation</button>
+                    </form>
+                    
+                    <div id="rsvp-success" class="hidden text-center mt-3">
+                        <i class="fas fa-check-circle text-success text-2xl mb-1"></i>
+                        <h4>Thank You!</h4>
+                        <p>Your RSVP has been received.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Wedding Gift -->
+        <section id="gift" class="gift section-padding bg-secondary">
+            <div class="container text-center">
+                <div class="scroll-reveal">
+                    <i class="fas fa-gift gift-icon mb-2"></i>
+                    <h2 class="section-title">Wedding Gift</h2>
+                    <p class="body-text max-w-md mx-auto mb-3">
+                        Your presence at our wedding is the greatest gift of all. However, should you wish to help us celebrate with a gift, a contribution towards our future together would be warmly appreciated.
+                    </p>
+                </div>
+                
+                <div class="bank-cards-grid">
+                    <div class="bank-card glass-panel scroll-reveal">
+                        <h4>Central Bank</h4>
+                        <p class="account-name">Eleanor Vance</p>
+                        <div class="account-number-wrapper">
+                            <span class="account-number" id="acc-1">1234 5678 9012</span>
+                            <button class="copy-btn" onclick="copyText('acc-1')" aria-label="Copy account number"><i class="far fa-copy"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="bank-card glass-panel scroll-reveal" style="transition-delay: 0.2s;">
+                        <h4>Digital Wallet (QRIS)</h4>
+                        <div class="qr-placeholder my-2">
+                            <i class="fas fa-qrcode text-4xl"></i>
+                        </div>
+                        <p class="text-sm">Scan to send a gift</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. Wishes Section -->
+        <section id="wishes" class="wishes section-padding bg-primary">
+            <div class="container">
+                <div class="text-center mb-4 scroll-reveal">
+                    <h2 class="section-title">Guestbook</h2>
+                    <p class="subtitle">Leave a message for the couple</p>
+                </div>
+                
+                <div class="wishes-layout">
+                    <div class="wishes-form-container glass-panel scroll-reveal">
+                        <form id="wishes-form">
+                            <div class="form-group">
+                                <input type="text" id="wish-name" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <textarea id="wish-message" rows="4" placeholder="Write your wishes here..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary w-100">Send Wish</button>
+                        </form>
+                    </div>
+                    
+                    <div class="wishes-list scroll-reveal">
+                        <div class="wish-card glass-panel">
+                            <h5 class="wish-author">Sarah & John</h5>
+                            <p class="wish-text">"Wishing you a lifetime of love and happiness. Can't wait to celebrate with you both!"</p>
+                            <span class="wish-time">2 hours ago</span>
+                        </div>
+                        <div class="wish-card glass-panel">
+                            <h5 class="wish-author">Michael T.</h5>
+                            <p class="wish-text">"Congratulations James and Eleanor! So happy for you two. The venue looks amazing."</p>
+                            <span class="wish-time">1 day ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. Closing Section -->
+        <section id="closing" class="closing section-padding text-center">
+            <div class="closing-bg" style="background-image: url('assets/images/hero_bg_1778399970460.png');"></div>
+            <div class="closing-overlay"></div>
+            <div class="container relative z-10 scroll-reveal">
+                <p class="italic text-lg mb-2">"And so the adventure begins..."</p>
+                <h1 class="closing-names mb-3">Eleanor & James</h1>
+                <p class="mb-4">We can't wait to celebrate with you!</p>
+                <p class="text-sm italic opacity-80">With Love,</p>
+                <p class="text-sm font-semibold">The Vance & Sterling Families</p>
+            </div>
+        </section>
+        
+        <footer class="footer bg-dark text-center py-2">
+            <p class="text-xs">&copy; 2026 Eleanor & James. All Rights Reserved.</p>
+        </footer>
+    </main>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>
